@@ -1,0 +1,17 @@
+# Render.com blueprint. New + > Blueprint > pick this repo.
+services:
+  - type: web
+    name: wchm
+    runtime: docker
+    plan: free
+    envVars:
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ADMIN_EMAILS
+        value: sheikisrath@gmail.com
+      - key: DATABASE_URL
+        value: file:/data/wchm.db
+    disk:
+      name: wchm-data
+      mountPath: /data
+      sizeGB: 1
