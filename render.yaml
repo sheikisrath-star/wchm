@@ -9,5 +9,9 @@ services:
         generateValue: true
       - key: ADMIN_EMAILS
         value: sheikisrath@gmail.com
+      # Persistent database on Turso (libsql). Data survives restarts & redeploys.
       - key: DATABASE_URL
-        value: file:/data/wchm.db
+        value: libsql://wchm-sheikisrath-star.aws-ap-south-1.turso.io
+      # Secret database token — value entered in the Render dashboard, never in the repo.
+      - key: LIBSQL_AUTH_TOKEN
+        sync: false
